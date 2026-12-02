@@ -59,6 +59,8 @@ navigate_workspace_up = "k"
 # サイドバーの agents 欄の順に、前後のエージェントへ移動
 previous_agent = "prefix+comma"
 next_agent = "prefix+period"
+# サイドバーの agents 欄の順に、1〜9 番目のエージェントへ直接移動
+focus_agent = "prefix+alt+1..9"
 
 # 直前にいたペインへ戻る (tmux: bind ;)
 last_pane = "prefix+semicolon"
@@ -95,8 +97,8 @@ prompt_new_tab_name = false
 window_title = "Herdr: {workspace}, {tab}, {pane}"
 # サイドバーの agents 欄は承認待ちなどの優先度順
 agent_panel_sort = "priority"
-# アクティブなペインの枠などを黄色に (tmux: pane-active-border-style fg=yellow)
-accent = "yellow"
+# アクティブなペインの枠などを淡い水色に
+accent = "#4FC3E8"
 # 状態を点ではなく、状態ごとに別の記号で表示する
 status_indicators = "symbols"
 # マウスでペイン/タブの切り替えやリサイズ (tmux: set -g mouse on)
@@ -118,8 +120,8 @@ tab_bar_right = [
 ]
 tab_bar_right_separator = "  "
 
-# ペインボーダー
-pane_borders = "auto"
+# 単一ペインでも枠を表示する
+pane_borders = "always"
 # ペイン間の隙間をなくし、境界線を共有する (tmux と同じ見た目)
 pane_gaps = false
 # 外周の枠を表示する (サイドバーとの境界線にもなる)
@@ -128,15 +130,16 @@ pane_outer_borders = true
 # サイドバーには workspace / tab / pane の名前がラベルなしで並ぶため、どれが何か
 # 分からなくなる。herdr にはリテラル文字列のトークンが無いので、色で区別する。
 # 階層が広い順に 紫 (workspace) → 青 (tab) → ティール (pane) のグラデーション。
-# 緑・黄・赤は state_icon/state_text と git_status が使うため避ける (accent も黄)。
+# 緑・黄・赤は state_icon/state_text と git_status が使うため避ける。
 
 [ui.sidebar.agents]
+row_gap = 0
 # 状態アイコンに加えて状態名のテキスト (working など) も表示する
 # pane = prefix+shift+p で付けたペイン名、terminal_title_stripped = エージェントの作業内容
 # agent はどのペインも claude で情報量が無いので出さない
 rows = [
   ["state_icon", "state_text", { token = "machine", fg = "#9399b2" }],
-  [{ token = "workspace", fg = "#cba6f7" }],
+  [{ token = "workspace", fg = "#cba6f7", bold = true }],
   # zoom.sh がズーム中のペイン名に付ける虫眼鏡を目印に、ペイン名を赤の太字にする
   [{ token = "tab", fg = "#89b4fa" }, { token = "pane", fg = "#94e2d5", rules = [{ contains = "🔍", fg = "#f38ba8", bold = true }] }],
   ["terminal_title_stripped"],
@@ -146,7 +149,8 @@ rows = [
 row_gap = 0
 # workspace は agents 欄と同じ紫にして、両パネルで同じ色 = 同じ概念と分かるようにする
 rows = [
-  ["state_icon", "state_text", { token = "workspace", fg = "#cba6f7" }],
+  ["state_icon", "state_text"],
+  [{ token = "workspace", fg = "#cba6f7", bold = true }],
   [{ token = "branch", fg = "#9399b2" }],
   ["git_status"],
 ]
